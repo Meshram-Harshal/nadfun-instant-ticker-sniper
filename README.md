@@ -9,13 +9,13 @@ A Python project that monitors newly deployed tokens on Nad.fun (Monad blockchai
 - 🔍 **Real-time monitoring** - Zero-delay detection of new token launches
 - ⚡ **Ultra-fast buying** - Instant auto-buy for matching tickers
 - 🔄 **Case insensitive** - Ticker matching works regardless of case
-- 📈 **Quick scanning** - Scan recent blocks for missed opportunities
 - 🛠️ **Easy configuration** - Simple setup with configurable parameters
 
 ## Installation
 
-1. **Navigate to the project directory:**
+1. **Clone the repository:**
    ```bash
+   git clone <repository-url>
    cd nadfun-instanttickerbuy
    ```
 
@@ -25,56 +25,42 @@ A Python project that monitors newly deployed tokens on Nad.fun (Monad blockchai
    ```
 
 3. **Configure your settings:**
-   - Edit `config.py` to set your private key and target tickers
-   - Or use command line arguments to specify tickers
+   - Edit `ticker_monitor.py` to set your private key and target tickers
+   - Or edit `config.py` for additional configuration options
+   - Or use command line arguments to specify tickers when running
 
 ## Configuration
 
-### Edit config.py
+### Edit ticker_monitor.py
 ```python
 # Trading Configuration
-PRIVATE_KEY = "your_private_key_here"  # Replace with your private key
-BUY_AMOUNT_MON = 0.01  # Amount in MON to buy per token
-SLIPPAGE_PERCENT = 30   # Slippage tolerance (30%)
+PRIVATE_KEY = "YOUR_PRIVATE_KEY_HERE"  # Replace with your private key
+BUY_AMOUNT_MON = 10  # Amount in MON to buy per token
+SLIPPAGE_PERCENT = 100   # Slippage tolerance (100%)
+
+# Ticker Configuration - Add your desired tickers here (case insensitive)
+TARGET_TICKERS = ["CRUXFUL"]  # Add more tickers: ["CRUXFUL", "BTC", "DOGE"]
+```
+
+### Or edit config.py
+```python
+# Trading Configuration
+PRIVATE_KEY = "YOUR_PRIVATE_KEY_HERE"  # Replace with your private key
+BUY_AMOUNT_MON = 10  # Amount in MON to buy per token
+SLIPPAGE_PERCENT = 100   # Slippage tolerance (100%)
 
 # Default Target Tickers (case insensitive)
 DEFAULT_TARGET_TICKERS = [
-    "BTC",      # Bitcoin
-    "CHOG",     # Your custom ticker
-    "DOGE",     # Dogecoin
-    "SHIB",     # Shiba Inu
-    "PEPE",     # Pepe
+    "CRUXFUL",
     # Add more tickers here...
 ]
 ```
 
 ## Usage
 
-### Method 1: Easy Execution (Recommended)
+### Real-time Monitoring
 
-#### Windows
-```bash
-run.bat
-```
-
-#### Linux/Mac
-```bash
-chmod +x run.sh
-./run.sh
-```
-
-This will show a menu with options:
-1. Start real-time monitoring (default tickers)
-2. Start real-time monitoring (custom tickers)
-3. Quick scan recent tokens (default tickers)
-4. Quick scan recent tokens (custom tickers)
-5. Exit
-
-### Method 2: Direct Python Execution
-
-#### Real-time Monitoring
-
-**With default tickers:**
+**With default tickers (from ticker_monitor.py):**
 ```bash
 python ticker_monitor.py
 ```
@@ -84,26 +70,7 @@ python ticker_monitor.py
 python ticker_monitor.py BTC CHOG DOGE SHIB
 ```
 
-#### Quick Scan
-
-**With default tickers:**
-```bash
-python quick_scan.py
-```
-
-**With custom tickers:**
-```bash
-python quick_scan.py BTC CHOG DOGE
-```
-
-**With custom block range:**
-```bash
-python quick_scan.py 500 BTC CHOG  # Scan last 500 blocks
-```
-
-### Method 3: Using Configuration File
-
-The scripts will automatically use the tickers defined in `config.py` if no command line arguments are provided.
+The script will automatically use the tickers defined in `TARGET_TICKERS` in `ticker_monitor.py` if no command line arguments are provided.
 
 ## Examples
 
@@ -114,10 +81,13 @@ python ticker_monitor.py BTC CHOG
 
 **Output:**
 ```
+🎯 Starting monitor for tickers: BTC, CHOG
+⚡ Ticker-based trading enabled - buying 10 MON for matching tickers
+🎯 Monitoring for tickers: BTC, CHOG
 🎯 TICKER-BASED Real-time Token Monitor
 🚀 Zero delay detection with metadata fetching
 🎯 Target tickers: BTC, CHOG
-⚡ Ticker-based trading enabled - buying 0.01 MON for matching tickers
+💰 Auto-buy: 10 MON per matching token (30% slippage)
 Press Ctrl+C to stop
 ================================================================================
 
@@ -129,56 +99,18 @@ Press Ctrl+C to stop
    🔢 Decimals: 18
    💰 Total Supply: 1,000,000.00
    🎯 TICKER MATCH! 'BTC' found in target list
-🚀 ULTRA-FAST BUY: 0.01 MON → BTC (0x1234567890abcdef1234567890abcdef12345678)
+🚀 ULTRA-FAST BUY: 10 MON → BTC (0x1234567890abcdef1234567890abcdef12345678)
 ⚡ Transaction sent: 0x98765432...
 🎯 Buy order submitted successfully!
 🌐 Track: https://explorer.monad.net/tx/0x9876543210fedcba9876543210fedcba9876543210
 ```
 
-### Example 2: Quick scan for recent tokens
+### Example 2: Monitor with default tickers
 ```bash
-python quick_scan.py 1000 BTC CHOG DOGE
+python ticker_monitor.py
 ```
 
-**Output:**
-```
-🔍 Quick Scan for Recent Tokens with Target Tickers
-================================================================================
-🎯 Target tickers: BTC, CHOG, DOGE
-📦 Scanning last 1000 blocks...
---------------------------------------------------------------------------------
-📊 Current block: 1234567
-🔍 Scanning blocks 1233567 to 1234567...
---------------------------------------------------------------------------------
-🎉 Found 5 recently launched token(s)!
-================================================================================
-
-1. 🚀 NEW TOKEN
-   🪙 Address: 0x1234567890abcdef1234567890abcdef12345678
-   👤 Creator: 0xabcdef1234567890abcdef1234567890abcdef1234
-   📦 Block: 1234565
-   🔗 Tx: 0x9876543210fedcba9876543210fedcba9876543210
-   📊 Fetching metadata...
-   📝 Name: Bitcoin Token
-   🏷️  Symbol: BTC
-   🔢 Decimals: 18
-   💰 Total Supply: 1,000,000.00
-   🎯 TICKER MATCH! 'BTC' found in target list
-   ------------------------------------------------------------
-
-📊 SCAN SUMMARY
-================================================================================
-🔍 Total tokens found: 5
-🎯 Matching target tickers: 1
-❌ Non-matching tokens: 4
-
-🎯 MATCHING TOKENS:
-   1. BTC (0x1234567890abcdef1234567890abcdef12345678)
-      Name: Bitcoin Token
-      Block: 1234565
-
-✅ Scan complete!
-```
+This will use the tickers defined in `TARGET_TICKERS` in `ticker_monitor.py` (default: `["CRUXFUL"]`).
 
 ## How It Works
 
@@ -208,9 +140,10 @@ event CurveCreate(
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `PRIVATE_KEY` | `"your_key_here"` | Your wallet private key |
-| `BUY_AMOUNT_MON` | `0.01` | MON amount to buy per token |
-| `SLIPPAGE_PERCENT` | `30` | Slippage tolerance (%) |
+| `PRIVATE_KEY` | `"YOUR_PRIVATE_KEY_HERE"` | Your wallet private key |
+| `BUY_AMOUNT_MON` | `10` | MON amount to buy per token |
+| `SLIPPAGE_PERCENT` | `100` | Slippage tolerance (%) |
+| `TARGET_TICKERS` | `["CRUXFUL"]` | List of ticker symbols to monitor (case insensitive) |
 | `METADATA_TIMEOUT` | `10` | Timeout for metadata fetching (seconds) |
 | `TRANSACTION_TIMEOUT` | `30` | Timeout for transaction confirmation (seconds) |
 
@@ -231,13 +164,13 @@ event CurveCreate(
    ```
 
 2. **Private key not set**
-   - Edit `config.py` and set your `PRIVATE_KEY`
-   - Or set it in the script directly
+   - Edit `ticker_monitor.py` and set your `PRIVATE_KEY` (line 17)
+   - Or edit `config.py` if you plan to use it
 
 3. **No tokens found**
    - Check if there's recent activity on the network
-   - Increase block range in quick scan
    - Verify RPC endpoint is accessible
+   - Make sure you're monitoring the correct tickers
 
 4. **Metadata fetch failures**
    - Some tokens may have non-standard implementations
